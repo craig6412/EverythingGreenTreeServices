@@ -8,6 +8,7 @@ body{
     background:#eef2ec;
     color:#333;
     line-height:1.6;
+    scroll-behavior:smooth;
 }
 
 html{
@@ -26,6 +27,72 @@ h1,h2,h3{
 }
 
 /* -----------------------
+STICKY NAVIGATION
+----------------------- */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#2e7d32;
+    box-shadow:0 3px 15px rgba(0,0,0,.2);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px;
+}
+
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:22px;
+}
+
+/* MENU */
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:8px;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+/* ACTIVE + HOVER */
+
+.nav-menu a:hover,
+.nav-menu a.active{
+    background:#ffd54f;
+    color:#1b5e20;
+}
+
+/* HAMBURGER */
+
+#menu-toggle{
+    display:none;
+}
+
+.hamburger{
+    display:none;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+
+/* -----------------------
 HERO BANNER
 ----------------------- */
 
@@ -37,7 +104,6 @@ HERO BANNER
     display:flex;
     align-items:center;
     justify-content:center;
-    position:relative;
 }
 
 .hero-overlay{
@@ -50,13 +116,11 @@ HERO BANNER
 
 .hero-overlay h1{
     font-size:54px;
-    margin-bottom:10px;
     text-shadow:2px 2px 6px rgba(0,0,0,.7);
 }
 
 .hero-overlay p{
     font-size:18px;
-    margin:10px 0;
 }
 
 .hero-call-button{
@@ -70,52 +134,6 @@ HERO BANNER
     text-decoration:none;
     font-size:22px;
     box-shadow:0 6px 15px rgba(0,0,0,.35);
-    transition:.3s;
-}
-
-.hero-call-button:hover{
-    background:#ffc107;
-}
-
-.hero-financing{
-    font-weight:bold;
-}
-
-/* -----------------------
-NAVIGATION
------------------------ */
-
-nav{
-    background:#2e7d32;
-    padding:15px;
-}
-
-nav ul{
-    list-style:none;
-    margin:0;
-    padding:0;
-    text-align:center;
-}
-
-nav li{
-    display:inline-block;
-    margin:0 10px;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    padding:10px 20px;
-    border:2px solid rgba(255,255,255,0.3);
-    border-radius:6px;
-    transition:.3s;
-}
-
-nav a:hover{
-    background:#ffd54f;
-    color:#1b5e20;
-    border-color:#ffd54f;
 }
 
 /* -----------------------
@@ -129,7 +147,6 @@ section{
 
 section h2{
     font-size:34px;
-    margin-bottom:20px;
     position:relative;
 }
 
@@ -143,7 +160,7 @@ section h2:after{
 }
 
 /* -----------------------
-SERVICES SECTION
+SERVICES GRID
 ----------------------- */
 
 #services ul{
@@ -164,7 +181,6 @@ SERVICES SECTION
     width:260px;
     border-radius:8px;
     box-shadow:0 6px 14px rgba(0,0,0,.15);
-    font-weight:600;
     transition:.25s;
 }
 
@@ -192,7 +208,6 @@ footer{
     text-align:center;
     padding:35px;
     margin-top:40px;
-    font-size:14px;
 }
 
 /* -----------------------
@@ -211,18 +226,33 @@ FLOATING CALL BUTTON
     text-decoration:none;
     box-shadow:0 6px 15px rgba(0,0,0,.3);
     z-index:999;
-    transition:.3s;
-}
-
-.call-button:hover{
-    background:#ffc107;
 }
 
 /* -----------------------
-MOBILE OPTIMIZATION
+MOBILE RESPONSIVE
 ----------------------- */
 
 @media(max-width:768px){
+
+.hamburger{
+    display:block;
+}
+
+.nav-menu{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#2e7d32;
+    flex-direction:column;
+    text-align:center;
+    display:none;
+    padding:20px 0;
+}
+
+#menu-toggle:checked + .hamburger + .nav-menu{
+    display:flex;
+}
 
 .hero-banner{
     height:auto;
@@ -246,14 +276,8 @@ MOBILE OPTIMIZATION
     padding:14px 24px;
 }
 
-nav li{
-    display:block;
-    margin:12px 0;
-}
-
 #services ul{
     flex-direction:column;
-    align-items:center;
 }
 
 #services li{
